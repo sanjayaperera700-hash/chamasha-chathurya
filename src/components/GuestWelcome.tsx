@@ -39,7 +39,7 @@ export const GuestWelcome: React.FC<GuestWelcomeProps> = ({ guestTitle, guestNam
               Cordially <span className="italic font-light text-brand-sakura-deep">Invite</span> You
             </h2>
             <div className="relative inline-block">
-               <h3 className="text-4xl sm:text-[4rem] font-display text-brand-sakura-deep drop-shadow-sm leading-tight px-8">
+               <h3 className="text-4xl sm:text-[4rem] font-display text-brand-secondary drop-shadow-sm leading-tight px-8">
                  <span className="text-2xl sm:text-4xl italic text-brand-secondary/60 mr-4">{guestTitle}</span>
                  {guestName}
                </h3>

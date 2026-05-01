@@ -76,9 +76,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete, guestTitle, gues
                 transition={{ delay: 2.8, duration: 1.5 }}
                 className="relative z-10 w-full px-4 flex flex-col items-center h-full"
               >
-                <div className="w-12 h-12 sm:w-20 sm:h-20 mb-3 sm:mb-4 flex items-center justify-center mix-blend-multiply opacity-90 drop-shadow-sm">
-                  <img src="/images/punkalasa.png" alt="Punkalasa" className="w-full h-full object-contain" style={{ filter: "sepia(1) hue-rotate(320deg) saturate(2) brightness(0.9)" }} />
-                </div>
+                <div className="pt-2 sm:pt-4" />
 
                 <h2 className="text-3xl sm:text-5xl font-display font-medium text-[#b91c3e] tracking-tight leading-[1.1] mb-2 sm:mb-3 drop-shadow-sm">
                   Chamasha <br />
@@ -88,17 +86,18 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete, guestTitle, gues
 
                 <div className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-3 sm:my-5" />
 
-                <p className="text-[8px] sm:text-[11px] font-sans tracking-[0.3em] sm:tracking-[0.5em] uppercase text-[#cf3d5f] mb-2 sm:mb-3 font-bold leading-none">
-                  Request the honor of your presence
-                </p>
-                <p className="text-base sm:text-2xl font-serif text-[#b91c3e] tracking-[0.2em] mt-1 drop-shadow-sm leading-none font-semibold">
-                  14 • 08 • 2026
-                </p>
+                <div className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto mt-3 sm:mt-5" />
               </motion.div>
 
               {/* Subtle temple mural watermark inside */}
               <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute bottom-4 opacity-10 w-full h-16 mix-blend-multiply" style={{ backgroundImage: "url('/images/kandyan-border.png')", backgroundSize: "contain", backgroundRepeat: "repeat-x" }} />
+              <div className="absolute bottom-0 left-0 w-full flex justify-center items-end h-32 pointer-events-none">
+                <img 
+                  src="/images/image-removebg-preview (1).png" 
+                  alt="Decorative" 
+                  className="w-full sm:w-[80%] h-auto max-h-full object-contain opacity-80 mix-blend-multiply" 
+                />
+              </div>
             </motion.div>
 
             {/* Envelope Flap (Top) */}
@@ -232,14 +231,14 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete, guestTitle, gues
                 >
                   <div className="flex flex-col items-center">
                     <motion.p
-                      animate={{ opacity: [0.7, 1, 0.7], scale: [1, 1.02, 1] }}
+                      animate={{ opacity: [0.8, 1, 0.8], scale: [1, 1.01, 1] }}
                       transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="text-[#d4af37] font-serif text-xl sm:text-3xl tracking-wide drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)] mb-2 px-6 text-center"
+                      className="text-[#b91131] font-serif text-xl sm:text-3xl tracking-wide mb-2 px-6 text-center"
                     >
                       {guestName ? (
                         <>
                           A Special Invitation for <br />
-                          <span className="text-white italic text-2xl sm:text-4xl mt-2 block drop-shadow-lg">
+                          <span className="text-brand-secondary italic text-2xl sm:text-4xl mt-2 block drop-shadow-sm">
                             {guestTitle} {guestName}
                           </span>
                         </>
