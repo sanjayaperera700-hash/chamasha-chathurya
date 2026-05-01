@@ -18,63 +18,73 @@ export const CeremonyDetails: React.FC = () => {
             transition={{ duration: 1.2, ease: "easeOut" }}
           >
             <div className="inline-flex items-center gap-4 mb-6">
-              <span className="text-brand-sakura-deep uppercase tracking-[0.4em] sm:tracking-[0.5em] text-[10px] sm:text-[11px] font-bold drop-shadow-sm">
+              <span className="text-brand-primary uppercase tracking-[0.4em] sm:tracking-[0.5em] text-[10px] sm:text-[11px] font-bold drop-shadow-sm">
                 The Sacred Union
               </span>
               <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-r from-brand-sakura-deep/60 to-transparent" />
             </div>
 
-            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-display text-brand-secondary mb-8 leading-[1.1] drop-shadow-sm">
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-display text-white mb-8 leading-[1.1] drop-shadow-sm">
               A Celebration of <br />
-              <span className="italic font-light text-brand-sakura-deep">Tradition & Love</span>
+              <span className="italic font-light text-brand-primary">Tradition & Love</span>
             </h2>
 
-            <p className="text-brand-secondary/70 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
+            <p className="text-white/90 font-serif text-sm sm:text-lg leading-relaxed mb-6 max-w-lg text-justify">
               We are honored to invite you to witness our union as we exchange vows in a traditional Poruwa ceremony, surrounded by the beauty of nature and the warmth of our loved ones.
             </p>
 
             {/* Premium Timeline */}
-            <div className="relative space-y-12 ml-10 sm:ml-12 border-l-[1.5px] border-brand-sakura/30 pl-10 sm:pl-12 py-4">
+            <div className="relative space-y-10 ml-10 sm:ml-12 border-l-[1.5px] border-brand-sakura/20 pl-10 sm:pl-12">
 
               {/* Calendar */}
               <div className="relative group">
-                <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
+                <div className="absolute top-1 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
                   <Calendar className="w-5 h-5 text-brand-sakura-deep group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div>
-                  <h4 className="font-sans text-2xl sm:text-3xl text-brand-secondary mb-2 group-hover:text-brand-sakura-deep transition-colors duration-500 flex flex-col sm:flex-row sm:items-baseline gap-2">
-                    <span>Thursday, May 21</span>
-                    <span className="text-xl sm:text-2xl font-sinhala">මැයි 21 බ්‍රහස්පතින්දා</span>
+                  <h4 className="font-sans text-xl sm:text-2xl text-brand-secondary mb-1 group-hover:text-brand-sakura-deep transition-colors duration-500">
+                    Friday, August 14
                   </h4>
-                  <p className="text-brand-sakura-deep text-2xl sm:text-3xl uppercase tracking-[0.2em] font-bold mt-1">2026</p>
+                  <p className="text-brand-sakura-deep text-lg sm:text-xl uppercase tracking-[0.2em] font-bold">2026</p>
                 </div>
               </div>
 
               {/* Clock */}
               <div className="relative group">
-                <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
+                <div className="absolute top-1 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
                   <Clock className="w-5 h-5 text-brand-sakura-deep group-hover:scale-110 transition-transform duration-500" />
                 </div>
-                <div>
-                  <h4 className="font-sans text-2xl sm:text-3xl text-brand-secondary mb-2 group-hover:text-brand-sakura-deep transition-colors duration-500 flex flex-col sm:flex-row sm:items-baseline gap-2">
-                    <span>08:15 AM - 04:00 PM</span>
-                    <span className="text-xl sm:text-2xl font-sinhala">පෙ.ව. 08:15 - ප.ව. 04:00</span>
-                  </h4>
-                  <p className="text-brand-secondary/70 text-[10px] sm:text-[11px] uppercase font-bold">Wedding Ceremony & Lunch | විවාහ මංගල උත්සවය සහ දිවා භෝජනය</p>
+                <div className="space-y-4">
+                  <div className="space-y-1">
+                    <h4 className="font-sans text-xl sm:text-2xl text-brand-secondary group-hover:text-brand-sakura-deep transition-colors duration-500">
+                      09:30 AM - 04:30 PM
+                    </h4>
+                    <p className="text-brand-secondary/60 text-[10px] sm:text-[11px] uppercase font-bold tracking-[0.2em]">Wedding Reception & Celebration</p>
+                  </div>
+                  
+                  <div className="flex items-center gap-4 py-3 px-5 bg-brand-primary/10 rounded-2xl border border-brand-primary/20 inline-flex">
+                    <div className="flex flex-col">
+                      <span className="text-white font-display text-2xl font-bold leading-none">10:00 AM</span>
+                      <span className="text-brand-primary/80 text-[9px] uppercase tracking-widest font-bold mt-1">Poruwa Ceremony</span>
+                    </div>
+                    <div className="w-[1px] h-8 bg-brand-primary/20" />
+                    <p className="text-white/90 font-serif italic text-sm leading-tight max-w-[150px]">
+                      The traditional customs & rituals
+                    </p>
+                  </div>
                 </div>
               </div>
 
               {/* Location */}
               <div className="relative group">
-                <div className="absolute top-1/2 -translate-y-1/2 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
+                <div className="absolute top-1 -left-[64px] sm:-left-[74px] w-12 h-12 bg-brand-maroon-light rounded-full border border-brand-sakura/40 shadow-lg flex items-center justify-center group-hover:border-brand-sakura-deep group-hover:shadow-[0_4px_15px_rgba(251,113,133,0.3)] transition-all duration-500">
                   <MapPin className="w-5 h-5 text-brand-sakura-deep group-hover:scale-110 transition-transform duration-500" />
                 </div>
                 <div>
-                  <h4 className="font-sans text-2xl sm:text-3xl text-brand-secondary mb-2 group-hover:text-brand-sakura-deep transition-colors duration-500 flex flex-col sm:flex-row sm:items-baseline gap-2">
-                    <span>Pubudu Villa Reception Hall</span>
-                    <span className="text-xl sm:text-2xl font-sinhala">පුබුදු විලා උත්සව ශාලාව</span>
+                  <h4 className="font-sans text-xl sm:text-2xl text-brand-secondary mb-1 group-hover:text-brand-sakura-deep transition-colors duration-500">
+                    Lotus Banquet Hall
                   </h4>
-                  <p className="text-brand-secondary/70 text-[10px] sm:text-[11px] uppercase font-bold">Piliyandala, Sri Lanka | පිළියන්දල</p>
+                  <p className="text-brand-secondary/60 text-[10px] sm:text-[11px] uppercase font-bold tracking-wider">Hotel White Towers, Ja-Ela, Sri Lanka</p>
                 </div>
               </div>
             </div>
@@ -100,9 +110,9 @@ export const CeremonyDetails: React.FC = () => {
                  animate={{ scale: [1, 1.05, 1] }}
                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                />
-               <h4 className="font-display text-4xl text-brand-secondary mb-4 tracking-tight mt-6">The Lunch</h4>
+               <h4 className="font-display text-4xl text-brand-secondary mb-4 tracking-tight mt-6">The Reception</h4>
                <p className="text-brand-secondary/70 font-serif text-lg leading-relaxed">
-                 Followed by a celebratory lunch and festivities at the Pubudu Villa Reception Hall.
+                 Followed by a celebratory reception and festivities at the Lotus Banquet Hall.
                </p>
             </div>
 

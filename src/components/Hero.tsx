@@ -20,8 +20,8 @@ export const Hero: React.FC = () => {
       >
         {/* Background Image with Cinematic Finish */}
         <div
-          className="absolute inset-0 bg-cover bg-[center_15%] bg-no-repeat transition-all duration-1000 saturate-[0.3] contrast-[0.95] opacity-55"
-          style={{ backgroundImage: "url('/bride_couple.webp')" }}
+          className="absolute inset-0 bg-cover bg-[center_15%] bg-no-repeat transition-all duration-1000 saturate-[0.8] contrast-[1.05] opacity-70"
+          style={{ backgroundImage: "url('/images/1.jpeg')" }}
         />
 
         {/* Cinematic Vignette & Color Grading */}
@@ -39,6 +39,9 @@ export const Hero: React.FC = () => {
       <div className="absolute inset-0 z-[5] opacity-60">
         <FloatingPetals />
       </div>
+
+      {/* Side Watercolor Splash */}
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-splash pointer-events-none opacity-40 mix-blend-multiply z-[2]" />
 
       {/* Main Content */}
       <motion.div
@@ -59,7 +62,7 @@ export const Hero: React.FC = () => {
           </div>
 
           <span className="text-brand-sakura-deep uppercase tracking-[0.4em] sm:tracking-[0.6em] text-xs sm:text-sm font-medium mb-6 sm:mb-10 block drop-shadow-sm font-sans">
-            Lovely wedding ceremony | ආදරණීය විවාහ මංගල උත්සවය
+            Lovely wedding ceremony
           </span>
 
           <div className="relative mb-8 sm:mb-12 w-full flex justify-center">
@@ -68,12 +71,9 @@ export const Hero: React.FC = () => {
 
             <h1 className="relative text-6xl sm:text-[7rem] lg:text-[9.5rem] font-display text-brand-secondary leading-[1.1] sm:leading-[0.9] drop-shadow-sm flex flex-col items-center">
               <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6">
-                <span>Pasindu</span>
+                <span>Chamasha</span>
                 <span className="text-brand-sakura-deep italic font-light text-5xl sm:text-[6rem] lg:text-[8rem] inline-block">&</span>
-                <span>Tharuka</span>
-              </div>
-              <div className="text-3xl sm:text-5xl lg:text-6xl font-sinhala text-brand-secondary tracking-tight mt-4 sm:mt-8">
-                පසිඳු <span className="text-brand-sakura-deep italic font-light mx-2">&</span> තාරුකා
+                <span>Chathurya</span>
               </div>
             </h1>
           </div>
@@ -82,14 +82,7 @@ export const Hero: React.FC = () => {
             <div className="hidden sm:block h-[1px] w-20 bg-gradient-to-r from-transparent to-brand-sakura-deep/40" />
             <div className="px-4 text-center max-w-xl space-y-4">
               <p className="text-[1.1rem] sm:text-2xl font-serif italic text-brand-secondary/90 tracking-wide leading-relaxed drop-shadow-[0_1px_2px_rgba(255,255,255,0.5)]">
-                {window.location.pathname.toLowerCase().includes('family')
-                  ? "Together with our families, we joyfully invite you and your family to join us"
-                  : "Together with our families, we joyfully invite you to join us"}
-              </p>
-              <p className="text-lg sm:text-xl font-sinhala text-brand-secondary/80 leading-relaxed">
-                {window.location.pathname.toLowerCase().includes('family')
-                  ? "අපගේ පවුල් වල සාමාජිකයින් සමඟ එක්ව, අපගේ විවාහ මංගල උත්සවය සඳහා අප ඔබ සැවොම මහත් ප්‍රීතියෙන් යුතුව ආරාධනා කර සිටිනවා."
-                  : "අපගේ පවුල් වල සාමාජිකයින් සමඟ එක්ව, අපගේ විවාහ මංගල උත්සවය සඳහා අප ඔබව මහත් ප්‍රීතියෙන් යුතුව ආරාධනා කර සිටිනවා."}
+                Together with our families, we joyfully invite you to join us
               </p>
             </div>
             <div className="hidden sm:block h-[1px] w-20 bg-gradient-to-l from-transparent to-brand-sakura-deep/40" />
@@ -102,7 +95,7 @@ export const Hero: React.FC = () => {
               <div className="absolute inset-0 bg-gradient-to-b from-brand-primary/60 to-transparent pointer-events-none" />
               <span className="relative text-[16px] sm:text-3xl font-serif text-brand-sakura-deep tracking-[0.2em] sm:tracking-[0.4em] font-medium drop-shadow-sm flex items-center gap-2 sm:gap-3 whitespace-nowrap">
                 <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-brand-sakura flex-shrink-0" />
-                21 . 05 . 2026
+                14 . 08 . 2026
                 <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-brand-sakura flex-shrink-0" />
               </span>
             </div>
@@ -114,7 +107,7 @@ export const Hero: React.FC = () => {
       <div className="absolute left-6 sm:left-10 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-6 mix-blend-multiply opacity-70">
         <div className="w-[1px] h-24 bg-gradient-to-b from-transparent to-brand-sakura-deep/50" />
         <p className="writing-mode-vertical text-[11px] uppercase tracking-[0.6em] text-brand-sakura-deep font-semibold font-sans">
-          Pubudu Villa Reception Hall • Piliyandala
+          Lotus Banquet Hall • Hotel White Towers • Ja-Ela • Poruwa Ceremony at 10:00 AM
         </p>
         <div className="w-[1px] h-24 bg-gradient-to-t from-transparent to-brand-sakura-deep/50" />
       </div>
@@ -122,7 +115,7 @@ export const Hero: React.FC = () => {
       <div className="absolute right-6 sm:right-10 top-1/2 -translate-y-1/2 hidden lg:flex flex-col items-center gap-6 mix-blend-multiply opacity-70">
         <div className="w-[1px] h-24 bg-gradient-to-b from-transparent to-brand-sakura-deep/50" />
         <p className="writing-mode-vertical text-[11px] uppercase tracking-[0.6em] text-brand-sakura-deep font-semibold font-sans rotate-180">
-          Save the Date • May 2026
+          Save the Date • August 2026
         </p>
         <div className="w-[1px] h-24 bg-gradient-to-t from-transparent to-brand-sakura-deep/50" />
       </div>

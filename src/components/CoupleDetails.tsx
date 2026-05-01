@@ -4,9 +4,27 @@ import { Sparkles, Heart } from 'lucide-react';
 
 export const CoupleDetails: React.FC = () => {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
-      {/* Decorative ambient background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-brand-sakura/15 to-transparent rounded-full blur-[100px] pointer-events-none" />
+    <div className="relative overflow-hidden w-full">
+      {/* Side Watercolor Splash */}
+      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-splash pointer-events-none opacity-40 mix-blend-multiply z-0" />
+      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-splash pointer-events-none opacity-25 scale-x-[-1] mix-blend-multiply z-0" />
+
+      {/* Bottom Left Couple Image */}
+      <div className="absolute bottom-0 left-0 w-[300px] sm:w-[450px] z-[5] pointer-events-none">
+        <motion.img 
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 0.4, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
+          src="/images/WhatsApp_Image_2026-05-02_at_02.17.57-removebg-preview.png" 
+          alt="Couple" 
+          className="w-full h-auto object-contain origin-bottom opacity-40"
+        />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative py-16 sm:py-32 z-10">
+        {/* Decorative ambient background */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-radial from-brand-sakura/15 to-transparent rounded-full blur-[100px] pointer-events-none" />
 
       <div className="text-center mb-16 sm:mb-24 relative z-10">
         <motion.div
@@ -21,8 +39,7 @@ export const CoupleDetails: React.FC = () => {
             <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-brand-sakura-deep/60" />
           </div>
           <h2 className="text-5xl sm:text-7xl font-display text-brand-secondary tracking-tight drop-shadow-sm flex flex-col items-center gap-4">
-            <span>Pasindu <span className="italic text-brand-sakura-deep font-light mx-2">&</span> Tharuka</span>
-            <span className="text-3xl sm:text-5xl font-sinhala">පසිඳු <span className="italic text-brand-sakura-deep font-light mx-2">&</span> තාරුකා</span>
+            <span>Chamasha <span className="italic text-brand-sakura-deep font-light mx-2">&</span> Chathurya</span>
           </h2>
         </motion.div>
       </div>
@@ -37,14 +54,12 @@ export const CoupleDetails: React.FC = () => {
           className="text-center lg:text-right flex-1 lg:pr-10"
         >
           <div className="mb-4 flex flex-col items-center lg:items-end">
-            <span className="text-brand-sakura-deep uppercase tracking-[0.1em] text-[10px] font-bold mb-2 block">The Groom | මනාලයා</span>
+            <span className="text-brand-sakura-deep uppercase tracking-[0.1em] text-[10px] font-bold mb-2 block">The Groom</span>
             <h3 className="text-4xl sm:text-5xl font-display text-brand-secondary mb-2 drop-shadow-sm flex flex-col items-center lg:items-end gap-2">
-              <span>Pasindu</span>
-              <span className="text-2xl sm:text-3xl font-sinhala">පසිඳු</span>
+              <span>Chathurya</span>
             </h3>
             <div className="text-brand-secondary font-serif italic font-bold text-base sm:text-lg flex flex-col items-center lg:items-end gap-1">
-              <span>Son of Mr. Gamage & Mrs. Gamage</span>
-              <span className="text-sm sm:text-base font-sinhala not-italic">ගමගේ මහතාගේ සහ මහත්මියගේ පුතණුවන්</span>
+              <span>Son of Mr. & Mrs. Premathunga</span>
             </div>
           </div>
           <div className="hidden lg:flex justify-end mt-8">
@@ -74,14 +89,12 @@ export const CoupleDetails: React.FC = () => {
           className="text-center lg:text-left flex-1 lg:pl-10"
         >
           <div className="mb-4 flex flex-col items-center lg:items-start">
-            <span className="text-brand-sakura-deep uppercase tracking-[0.1em] text-[10px] font-bold mb-2 block">The Bride | මනාලිය</span>
+            <span className="text-brand-sakura-deep uppercase tracking-[0.1em] text-[10px] font-bold mb-2 block">The Bride</span>
             <h3 className="text-4xl sm:text-5xl font-display text-brand-secondary mb-2 drop-shadow-sm flex flex-col items-center lg:items-start gap-2">
-              <span>Tharuka</span>
-              <span className="text-2xl sm:text-3xl font-sinhala">තාරුකා</span>
+              <span>Chamasha</span>
             </h3>
             <div className="text-brand-secondary font-serif italic font-bold text-base sm:text-lg flex flex-col items-center lg:items-start gap-1">
-              <span>Daughter of Mr. Wijethunga & Mrs. Wijethunga</span>
-              <span className="text-sm sm:text-base font-sinhala not-italic">විජේතුංග මහතාගේ සහ මහත්මියගේ දියණිය</span>
+              <span>Daughter of Mr. & Mrs. Perera</span>
             </div>
           </div>
           <div className="hidden lg:flex justify-start mt-8">
@@ -89,6 +102,7 @@ export const CoupleDetails: React.FC = () => {
           </div>
         </motion.div>
       </div>
+    </div>
     </div>
   );
 };

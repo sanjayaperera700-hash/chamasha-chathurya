@@ -1,32 +1,40 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { submitToGoogleSheet } from '../googleSheets';
-import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
+import { CheckCircle, Loader2, Heart, Sparkles, Phone } from 'lucide-react';
 
-export const RSVPForm: React.FC = () => {
+interface RSVPFormProps {
+  prefillName?: string;
+}
+
+export const RSVPForm: React.FC<RSVPFormProps> = ({ prefillName }) => {
   const [formData, setFormData] = useState({
-    fullName: '',
-    guests: '1',
-    dietaryNotes: '',
+    fullName: prefillName || '',
+    attending: 'yes',
+    wish: '',
   });
+
+  React.useEffect(() => {
+    if (prefillName) {
+      setFormData(prev => ({ ...prev, fullName: prefillName }));
+    }
+  }, [prefillName]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
 
-    const guestValue = formData.guests;
-
     try {
       await submitToGoogleSheet('rsvp', {
         fullName: formData.fullName,
-        guests: guestValue,
-        dietaryNotes: formData.dietaryNotes,
+        attending: formData.attending,
+        wish: formData.wish,
         submittedAt: new Date().toISOString(),
       });
 
       setStatus('success');
-      setFormData({ fullName: '', guests: '1', dietaryNotes: '' });
+      setFormData({ fullName: '', attending: 'yes', wish: '' });
     } catch (error) {
       console.error('Error sending RSVP to Google Sheets: ', error);
       setStatus('error');
@@ -43,7 +51,7 @@ export const RSVPForm: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 1, ease: "easeOut" }}
-        className="glass p-10 sm:p-14 lg:p-16 rounded-[3rem] border border-brand-primary/40 shadow-[0_30px_60px_rgba(251,113,133,0.1)] relative overflow-hidden bg-brand-primary/60 backdrop-blur-3xl lg:flex items-center gap-16"
+        className="glass p-6 sm:p-14 lg:p-16 rounded-[2rem] sm:rounded-[3rem] border border-brand-primary/40 shadow-[0_30px_60px_rgba(251,113,133,0.1)] relative overflow-hidden bg-brand-primary/60 backdrop-blur-3xl lg:flex items-center gap-16"
       >
         {/* Soft top border line */}
         <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-champagne via-brand-sakura-deep/80 to-brand-champagne" />
@@ -59,14 +67,39 @@ export const RSVPForm: React.FC = () => {
             <div className="hidden lg:block w-16 h-[1px] bg-gradient-to-r from-brand-sakura-deep/60 to-transparent" />
           </div>
 
-          <h2 className="text-5xl sm:text-6xl font-display text-brand-secondary tracking-tight leading-[1.1] mb-6 drop-shadow-sm">
-            Reserve <span className="italic font-light text-brand-sakura-deep">Your</span> Seat
+          <h2 className="text-4xl sm:text-6xl font-display text-brand-secondary tracking-tight leading-[1.1] mb-6 drop-shadow-sm">
+            RSVP & <span className="italic font-light text-brand-sakura-deep">Wedding</span> Wishes
           </h2>
 
-          <p className="text-brand-secondary/70 font-serif text-lg leading-relaxed mb-6">
+          <p className="text-brand-secondary/70 font-serif text-lg leading-relaxed mb-8">
             Your presence means the world to us. Please kindly let us know if you will be able to join our celebration.
           </p>
-          <div className="w-12 h-[1px] bg-brand-sakura/50 mx-auto lg:mx-0" />
+
+          <div className="pt-8 border-t border-brand-sakura/20 space-y-5">
+            <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-sakura-deep mb-4">Contact for Inquiries</p>
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-4 sm:gap-10 lg:gap-5">
+              <div className="flex items-center gap-4 group/phone">
+                <div className="w-10 h-10 rounded-full bg-brand-sakura/10 flex items-center justify-center text-brand-sakura-deep group-hover/phone:bg-brand-sakura-deep group-hover/phone:text-brand-primary transition-all duration-300">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[10px] uppercase tracking-widest text-brand-secondary/50 font-bold">Chamasha</span>
+                  <a href="tel:0743055740" className="text-lg font-sans font-semibold text-brand-secondary hover:text-brand-sakura-deep transition-colors tracking-wider">074 3055 740</a>
+                </div>
+              </div>
+              <div className="flex items-center gap-4 group/phone">
+                <div className="w-10 h-10 rounded-full bg-brand-sakura/10 flex items-center justify-center text-brand-sakura-deep group-hover/phone:bg-brand-sakura-deep group-hover/phone:text-brand-primary transition-all duration-300">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[10px] uppercase tracking-widest text-brand-secondary/50 font-bold">Chathurya</span>
+                  <a href="tel:0702613065" className="text-lg font-sans font-semibold text-brand-secondary hover:text-brand-sakura-deep transition-colors tracking-wider">070 2613 065</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div className="hidden lg:block w-12 h-[1px] bg-brand-sakura/50 mt-10" />
         </div>
 
         {/* Right Side: Flowing Form */}
@@ -116,32 +149,40 @@ export const RSVPForm: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-secondary/70 mb-3 ml-2">Number of Guests</label>
-                  <div className="relative group">
-                    <select
-                      className="w-full bg-brand-primary/80 px-6 py-4 rounded-full border border-brand-secondary/20 focus:ring-2 focus:ring-brand-sakura/30 focus:border-brand-sakura-deep/40 outline-none transition-all duration-300 appearance-none font-serif italic text-lg shadow-inner text-brand-secondary/90 cursor-pointer"
-                      value={formData.guests}
-                      onChange={(e) => setFormData({ ...formData, guests: e.target.value })}
+                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-secondary/70 mb-3 ml-2">Will you attend?</label>
+                  <div className="flex flex-col sm:grid sm:grid-cols-2 gap-3 sm:gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, attending: 'yes' })}
+                      className={`py-3 px-4 rounded-full border font-sans text-[10px] uppercase tracking-widest transition-all duration-300 ${
+                        formData.attending === 'yes' 
+                        ? 'bg-brand-secondary text-brand-primary border-brand-secondary shadow-md' 
+                        : 'bg-brand-primary/40 text-brand-secondary/60 border-brand-secondary/20 hover:border-brand-sakura/50'
+                      }`}
                     >
-                      <option value="1">Just Me (1 Guest)</option>
-                      <option value="2">We are coming! (2 Guests)</option>
-                      <option value="3">3 Guests</option>
-                      <option value="4">4 Guests</option>
-                      <option value="Family">Coming with Family</option>
-                    </select>
-                    <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none text-brand-sakura-deep transition-transform duration-300 group-hover:scale-110">
-                      <Heart className="w-5 h-5 fill-brand-sakura/30 drop-shadow-sm" />
-                    </div>
+                      Joyfully Attend
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setFormData({ ...formData, attending: 'no' })}
+                      className={`py-3 px-4 rounded-full border font-sans text-[10px] uppercase tracking-widest transition-all duration-300 ${
+                        formData.attending === 'no' 
+                        ? 'bg-brand-secondary text-brand-primary border-brand-secondary shadow-md' 
+                        : 'bg-brand-primary/40 text-brand-secondary/60 border-brand-secondary/20 hover:border-brand-sakura/50'
+                      }`}
+                    >
+                      Regretfully Decline
+                    </button>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-secondary/70 mb-3 ml-2">Dietary Notes (Optional)</label>
+                  <label className="block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-secondary/70 mb-3 ml-2">Your Wishes for the Couple</label>
                   <textarea
-                    placeholder="We'd love to know if you have any allergies..."
+                    placeholder="Write a warm message or wish..."
                     className="w-full bg-brand-primary/80 px-6 py-4 rounded-[2rem] border border-brand-secondary/20 focus:ring-2 focus:ring-brand-sakura/30 focus:border-brand-sakura-deep/40 outline-none transition-all duration-300 h-28 resize-none font-serif italic text-lg shadow-inner placeholder:text-brand-secondary/40"
-                    value={formData.dietaryNotes}
-                    onChange={(e) => setFormData({ ...formData, dietaryNotes: e.target.value })}
+                    value={formData.wish}
+                    onChange={(e) => setFormData({ ...formData, wish: e.target.value })}
                   />
                 </div>
 

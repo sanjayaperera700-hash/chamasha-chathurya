@@ -4,9 +4,11 @@ import { FloatingPetals } from './FloatingPetals';
 
 interface EnvelopeProps {
   onComplete: () => void;
+  guestTitle?: string;
+  guestName?: string;
 }
 
-export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
+export const Envelope: React.FC<EnvelopeProps> = ({ onComplete, guestTitle, guestName }) => {
   const [isOpened, setIsOpened] = useState(false);
   const [isDone, setIsDone] = useState(false);
 
@@ -28,16 +30,16 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
           transition={{ duration: 1.5, ease: "easeInOut" }}
         >
           {/* Deep Cinematic Rose/Sakura Background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2a0810] via-[#5c0f21] to-[#1f040a]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#fff0f3] via-[#ffccd5] to-[#ffb3c1]" />
           <div className="absolute top-[-20%] right-[-10%] w-[100vw] h-[100vw] max-w-[1200px] max-h-[1200px] bg-[#d4af37]/10 blur-[150px] rounded-full opacity-60 pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
-          <div className="absolute bottom-[-20%] left-[-10%] w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] bg-[#fb7185]/30 blur-[150px] rounded-full opacity-50 pointer-events-none mix-blend-screen" />
+          <div className="absolute bottom-[-20%] left-[-10%] w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] bg-[#ff8fa3]/20 blur-[150px] rounded-full opacity-50 pointer-events-none mix-blend-screen" />
 
           <FloatingPetals />
 
           {/* Majestic Glow Behind Envelope */}
           <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#fb7185]/20 rounded-full blur-[100px]"
-            animate={isOpened ? { scale: 1.8, opacity: 0.2 } : { scale: 1, opacity: 0.6 }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[#ff8fa3]/30 rounded-full blur-[100px]"
+            animate={isOpened ? { scale: 1.8, opacity: 0.1 } : { scale: 1, opacity: 0.4 }}
             transition={{ duration: 3 }}
           />
 
@@ -79,9 +81,9 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl font-display font-medium text-[#b91c3e] tracking-tight leading-[1.1] mb-2 sm:mb-3 drop-shadow-sm">
-                  Pasindu <br />
+                  Chamasha <br />
                   <span className="text-xl sm:text-3xl text-[#d4af37] italic font-light my-1 block">&</span>
-                  Tharuka
+                  Chathurya
                 </h2>
 
                 <div className="w-16 sm:w-24 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37] to-transparent mx-auto my-3 sm:my-5" />
@@ -90,7 +92,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                   Request the honor of your presence
                 </p>
                 <p className="text-base sm:text-2xl font-serif text-[#b91c3e] tracking-[0.2em] mt-1 drop-shadow-sm leading-none font-semibold">
-                  21 • 05 • 2026
+                  14 • 08 • 2026
                 </p>
               </motion.div>
 
@@ -199,13 +201,13 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
 
                   <div className="relative flex flex-col items-center justify-center translate-y-[-2px]">
                     <span className="text-[#d4af37] font-serif text-3xl sm:text-4xl italic tracking-tighter drop-shadow-[0_2px_4px_rgba(50,0,10,0.9)]">
-                      P
+                      C
                     </span>
                     <span className="text-[#d4af37]/70 font-serif text-sm sm:text-base mx-0.5 font-light drop-shadow-[0_2px_4px_rgba(50,0,10,0.9)] my-[-6px]">
                       &
                     </span>
                     <span className="text-[#d4af37] font-serif text-3xl sm:text-4xl italic tracking-tighter drop-shadow-[0_2px_4px_rgba(50,0,10,0.9)]">
-                      T
+                      C
                     </span>
                   </div>
 
@@ -232,9 +234,18 @@ export const Envelope: React.FC<EnvelopeProps> = ({ onComplete }) => {
                     <motion.p
                       animate={{ opacity: [0.7, 1, 0.7], scale: [1, 1.02, 1] }}
                       transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="text-[#d4af37] font-sinhala text-xl sm:text-3xl tracking-wide drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)] mb-1"
+                      className="text-[#d4af37] font-serif text-xl sm:text-3xl tracking-wide drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)] mb-2 px-6 text-center"
                     >
-                      විවෘත කිරීමට ඔබන්න
+                      {guestName ? (
+                        <>
+                          A Special Invitation for <br />
+                          <span className="text-white italic text-2xl sm:text-4xl mt-2 block drop-shadow-lg">
+                            {guestTitle} {guestName}
+                          </span>
+                        </>
+                      ) : (
+                        "A Special Invitation"
+                      )}
                     </motion.p>
                     <p className="text-[#d4af37]/60 font-sans text-[10px] sm:text-xs tracking-[0.5em] uppercase font-bold drop-shadow-md">
                       Tap to Open
